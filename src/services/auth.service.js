@@ -32,7 +32,7 @@ async function registerUser({ name, email, password, role, phone, company }) {
 
     if (role === "RECRUITER") {
       await connection.execute(
-        "INSERT INTO companies (recruited_id, name, description, website) values (?, ?, ?, ?)",
+        "INSERT INTO companies (recuriter_id, name, description, website) values (?, ?, ?, ?)",
         [
           userId,
           company.name,

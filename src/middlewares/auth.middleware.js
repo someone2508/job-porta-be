@@ -25,4 +25,14 @@ function authenticateUser(req, res, next) {
   next();
 }
 
-module.exports = { authenticateUser };
+function authorizeRoles(...alowedRoles) {
+  return (req, res, next) => {
+    if (!req.user || !alowedRoles.includes(req.user.role)) {
+      throw new ApiError(403, "You are not authorized to perform this action.");
+    }
+
+    next();
+  };
+}
+
+module.exports = { authenticateUser, authorizeRoles };
