@@ -17,7 +17,18 @@ async function startSever() {
     await testDatabaseConnection();
     logger.info("[MYSQL] connected successfully!");
   } catch (error) {
-    logger.error("[MYSQL] connection failed: ", error.message || error.code);
+    logger.error(
+      {
+        err: {
+          message: error.message,
+          code: error.code,
+          errno: error.errno,
+          sqlState: error.sqlState,
+          stack: error.stack,
+        },
+      },
+      "[MYSQL] connection failed"
+    );
     // process.exit(1);
   }
   // redis connection
