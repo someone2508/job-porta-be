@@ -9,6 +9,8 @@ async function register(req, res) {
 }
 
 async function login(req, res) {
+  console.log("REQ HEADERS =============");
+  console.log(req.headers);
   const result = await authService.loginUser(req.validated.body);
   res.status(200).json({
     message: "Login Successful",

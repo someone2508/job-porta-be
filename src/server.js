@@ -3,8 +3,11 @@ require("dotenv").config({ quiet: true });
 const app = require("./app");
 const { testDatabaseConnection } = require("./config/database");
 const { connectRedis } = require("./config/redis");
+const logger = require("./utils/logger");
 
 const PORT = Number(process.env.PORT) || 4000;
+
+const { isProduction } = require("../src/config/appConfig");
 
 async function startSever() {
   // process env secret imp
@@ -12,16 +15,18 @@ async function startSever() {
   // database connection
   try {
     await testDatabaseConnection();
-    console.log("[MYSQL] connected successfully!");
+    logger.info("[MYSQL] connected successfully!");
   } catch (error) {
-    console.log("[MYSQL] connection failed: ", error.message || error.code);
+    logger.error("[MYSQL] connection failed: ", error.message || error.code);
     process.exit(1);
   }
   // redis connection
-  connectRedis();
+  if (isProduction) connectRedis();
 
   app.listen(PORT, () => {
-    console.log(`Server running on https://localhost:${PORT}`);
+    logger.info(
+      `Server running on https://localhost:${PORT} and ENV ${process.env.NODE_ENV}`
+    );
   });
 }
 

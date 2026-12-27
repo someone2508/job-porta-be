@@ -19,6 +19,7 @@ function validate(schema, source = "body") {
       ...req.validated,
       [source]: result.data,
     };
+
     next();
   };
 }

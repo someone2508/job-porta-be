@@ -35,4 +35,24 @@ function authorizeRoles(...alowedRoles) {
   };
 }
 
-module.exports = { authenticateUser, authorizeRoles };
+const allowedHeaders = ["content-type", "authorization"];
+
+function validateHeaders(req, res, next) {
+  const incomingHeaders = Object.keys(req.headers);
+
+  const restrictedHeaders = incomingHeaders.filter(
+    (header) => !allowedHeaders.includes(header)
+  );
+
+  if (restrictedHeaders.length > 0) {
+    return res.status(400).json({
+      success: false,
+      message: "Unexpected request headers",
+      headers: restrictedHeaders,
+    });
+  }
+
+  next();
+}
+
+module.exports = { authenticateUser, authorizeRoles, validateHeaders };
