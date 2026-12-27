@@ -23,10 +23,8 @@ async function startSever() {
   // redis connection
   if (isProduction) connectRedis();
 
-  app.listen(PORT, () => {
-    logger.info(
-      `Server running on https://localhost:${PORT} and ENV ${process.env.NODE_ENV}`
-    );
+  app.listen(PORT, "0.0.0.0", () => {
+    logger.info(`Server running on ${PORT} and ENV ${process.env.NODE_ENV}`);
   });
 }
 
